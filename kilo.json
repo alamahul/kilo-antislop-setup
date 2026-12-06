@@ -1,0 +1,31 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "default_agent": "code",
+  "model": "anthropic/claude-sonnet-4-5",
+  "small_model": "anthropic/claude-haiku-4-5",
+  "snapshot": true,
+  "share": "disabled",
+  "autoupdate": "notify",
+  "compaction": { "auto": true, "prune": true },
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": {
+      "*.lock": "deny",
+      "*": "allow"
+    },
+    "bash": {
+      "rm -rf *": "deny",
+      "git push*": "ask",
+      "git reset --hard*": "ask",
+      "*": "allow"
+    },
+    "webfetch": "ask",
+    "websearch": "ask",
+    "external_directory": "deny",
+    "doom_loop": "deny"
+  }
+}
